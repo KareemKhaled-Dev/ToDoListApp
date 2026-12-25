@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - ToDoListApp</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-light bg-white border-bottom">
+            <div class="container-fluid justify-content-start gap-4">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">ToDoListApp</a>
+                <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="nav-link text-dark" asp-controller="TodoItem" asp-action="Index">Tasks</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

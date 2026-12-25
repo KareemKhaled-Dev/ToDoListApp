@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="task-panel home-panel text-center">
+    <h1>Welcome to ToDoListApp</h1>
+    <p class="text-muted">
+        Organize your tasks, manage deadlines, and stay on top of your daily work.
+    </p>
+    <a class="btn btn-primary welcome-button" asp-controller="TodoItem" asp-action="Index">
+        View Your Tasks
+    </a>
+    <div class="home-details">
+        <p><strong>Manage tasks:</strong> Add, edit, and delete your daily tasks in one place.</p>
+        <p><strong>Stay on top of deadlines:</strong> Find urgent tasks and search by date.</p>
+        <p><strong>File attachments:</strong> Upload and download files related to your tasks.</p>
+    </div>
+</section>

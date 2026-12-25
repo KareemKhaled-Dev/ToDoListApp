@@ -1,0 +1,95 @@
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #e8dfd0 url('../images/background.png') center center / cover no-repeat fixed;
+    color: #252b35;
+}
+
+.page-shell {
+    width: min(1100px, 90%);
+    margin: 22px auto;
+}
+
+.task-panel {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 26px;
+    border-radius: 14px;
+    box-shadow: 0 7px 28px rgba(45, 36, 24, 0.13);
+}
+
+.task-panel h2 {
+    font-size: 1.55rem;
+    margin-bottom: 12px;
+}
+
+.home-panel {
+    padding: 85px 32px;
+}
+
+.home-panel h1 {
+    font-weight: 700;
+    color: #303c52;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.home-details {
+    max-width: 660px;
+    margin: 36px auto 0;
+}
+
+.welcome-button {
+    background: linear-gradient(110deg, #0d6efd, #6337d8);
+    border: 0;
+    padding: 10px 20px;
+}
+
+.search-date {
+    max-width: 180px;
+}
+
+.table td.urgent {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.table td.normal-deadline {
+    background-color: white;
+}
+
+.table td {
+    overflow-wrap: anywhere;
+}
+
+.delete-dialog {
+    border: 0;
+    border-radius: 12px;
+    width: min(420px, 90vw);
+    padding: 32px 22px;
+    text-align: center;
+    box-shadow: 0 10px 40px #0003;
+}
+
+.delete-dialog::backdrop {
+    background: #0006;
+}
+
+.warning-icon {
+    width: 65px;
+    height: 65px;
+    border: 3px solid #e8b869;
+    color: #e8b869;
+    border-radius: 50%;
+    font-size: 40px;
+    line-height: 56px;
+    margin: 0 auto 18px;
+}
+
+@media (max-width: 600px) {
+    .task-panel { padding: 18px; }
+    .home-panel { padding: 48px 20px; }
+    .table { min-width: 660px; }
+}

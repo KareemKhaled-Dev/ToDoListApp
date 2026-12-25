@@ -1,0 +1,119 @@
+@model List<TodoItem>
+@{
+    ViewData["Title"] = "Tasks";
+    int page = ViewBag.Page;
+    int totalPages = ViewBag.TotalPages;
+    string searchDate = ViewBag.SearchDate;
+    var urgentDate = DateTime.Now.AddDays(1);
+}
+
+<section class="task-panel">
+    <h2>TodoItem List</h2>
+    <a asp-action="Create" class="btn btn-primary mb-3">Add New Task</a>
+
+    <form method="get" asp-action="Index" class="d-flex gap-2 mb-3">
+        <input type="date" name="searchDate" value="@searchDate"
+               class="form-control search-date" aria-label="Search deadline date" />
+        <button type="submit" class="btn btn-primary">Search</button>
+        @if (!string.IsNullOrEmpty(searchDate))
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+        }
+    </form>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Deadline</th>
+                    <th>File</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var task in Model)
+                {
+                    <tr>
+                        <td>@task.Title</td>
+                        <td>@task.Description</td>
+                        <td class="@(task.Deadline <= urgentDate ? "urgent" : "normal-deadline")">
+                            @(task.Deadline?.ToString("yyyy-MM-dd HH:mm"))
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(task.FileName))
+                            {
+                                <a asp-action="Download" asp-route-id="@task.Id" class="btn btn-success btn-sm">Download</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No file</span>
+                            }
+                        </td>
+                        <td class="text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@task.Id" class="btn btn-warning btn-sm">Edit</a>
+                            <button type="button" class="btn btn-danger btn-sm"
+                                    onclick="openDelete(@task.Id)">Delete</button>
+                        </td>
+                    </tr>
+                }
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="5" class="text-center text-muted py-4">No tasks found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <nav aria-label="Task pages">
+        <ul class="pagination justify-content-center mb-0">
+            <li class="page-item @(page == 1 ? "disabled" : "")">
+                @if (page == 1)
+                {
+                    <span class="page-link">Previous</span>
+                }
+                else
+                {
+                    <a class="page-link" asp-action="Index" asp-route-currentPage="@(page - 1)" asp-route-searchDate="@searchDate">Previous</a>
+                }
+            </li>
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(page == i ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-currentPage="@i" asp-route-searchDate="@searchDate">@i</a>
+                </li>
+            }
+            <li class="page-item @(page == totalPages ? "disabled" : "")">
+                @if (page == totalPages)
+                {
+                    <span class="page-link">Next</span>
+                }
+                else
+                {
+                    <a class="page-link" asp-action="Index" asp-route-currentPage="@(page + 1)" asp-route-searchDate="@searchDate">Next</a>
+                }
+            </li>
+        </ul>
+    </nav>
+</section>
+
+<dialog id="deleteDialog" class="delete-dialog">
+    <div class="warning-icon">!</div>
+    <h3>Are you sure?</h3>
+    <p class="text-muted">You won't be able to revert this!</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" id="deleteId" />
+        <button type="submit" class="btn btn-primary">Yes, delete it!</button>
+        <button type="button" class="btn btn-danger" onclick="document.getElementById('deleteDialog').close()">Cancel</button>
+    </form>
+</dialog>
+
+@section Scripts {
+    <script>
+        function openDelete(id) {
+            document.getElementById("deleteId").value = id;
+            document.getElementById("deleteDialog").showModal();
+        }
+    </script>
+}

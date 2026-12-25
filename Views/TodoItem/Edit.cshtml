@@ -1,0 +1,45 @@
+@model TodoItem
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<section class="task-panel">
+    <h2>Edit Task</h2>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="3" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Deadline" class="form-label"></label>
+            <input asp-for="Deadline" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" required />
+        </div>
+
+        <label class="form-label">Current File</label>
+        <div class="alert alert-info py-2">
+            @if (!string.IsNullOrEmpty(Model.FileName))
+            {
+                <span>@Model.FileName — </span>
+                <a asp-action="Download" asp-route-id="@Model.Id">Open / Download</a>
+            }
+            else
+            {
+                <span>No file attached.</span>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label for="upload" class="form-label">Upload New File</label>
+            <input type="file" id="upload" name="upload" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Update</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </form>
+</section>
